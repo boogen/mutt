@@ -1,0 +1,241 @@
+fileFormatVersion: 2
+guid: 481ab8c268c4b274d91c1d9394c48bd3
+timeCreated: 1495322227
+licenseType: Pro
+ModelImporter:
+  serializedVersion: 19
+  fileIDToRecycleName:
+    100000: AnimalEarL
+    100002: AnimalEarLBone01
+    100004: AnimalEarR
+    100006: AnimalEarRBone01
+    100008: AnimalHead
+    100010: AnimalJaw
+    100012: AnimalLLeg1
+    100014: AnimalLLeg1 1
+    100016: AnimalLLeg2
+    100018: AnimalLLeg2 1
+    100020: AnimalLLeg3
+    100022: AnimalLLeg3 1
+    100024: AnimalLLegAnkle
+    100026: AnimalLLegAnkle 1
+    100028: AnimalLLegCollarbone
+    100030: AnimalNeck
+    100032: AnimalPelvis
+    100034: AnimalRibcage
+    100036: AnimalRLeg1
+    100038: AnimalRLeg1 1
+    100040: AnimalRLeg2
+    100042: AnimalRLeg2 1
+    100044: AnimalRLeg3
+    100046: AnimalRLeg3 1
+    100048: AnimalRLegAnkle
+    100050: AnimalRLegAnkle 1
+    100052: AnimalRLegCollarbone
+    100054: AnimalSpine
+    100056: AnimalTail1
+    100058: AnimalTail1Bone001
+    100060: AnimalTail1Bone001Bone001
+    100062: //RootNode
+    400000: AnimalEarL
+    400002: AnimalEarLBone01
+    400004: AnimalEarR
+    400006: AnimalEarRBone01
+    400008: AnimalHead
+    400010: AnimalJaw
+    400012: AnimalLLeg1
+    400014: AnimalLLeg1 1
+    400016: AnimalLLeg2
+    400018: AnimalLLeg2 1
+    400020: AnimalLLeg3
+    400022: AnimalLLeg3 1
+    400024: AnimalLLegAnkle
+    400026: AnimalLLegAnkle 1
+    400028: AnimalLLegCollarbone
+    400030: AnimalNeck
+    400032: AnimalPelvis
+    400034: AnimalRibcage
+    400036: AnimalRLeg1
+    400038: AnimalRLeg1 1
+    400040: AnimalRLeg2
+    400042: AnimalRLeg2 1
+    400044: AnimalRLeg3
+    400046: AnimalRLeg3 1
+    400048: AnimalRLegAnkle
+    400050: AnimalRLegAnkle 1
+    400052: AnimalRLegCollarbone
+    400054: AnimalSpine
+    400056: AnimalTail1
+    400058: AnimalTail1Bone001
+    400060: AnimalTail1Bone001Bone001
+    400062: //RootNode
+    7400000: Run
+    9500000: //RootNode
+  materials:
+    importMaterials: 1
+    materialName: 0
+    materialSearch: 1
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    clipAnimations:
+    - serializedVersion: 16
+      name: Run
+      takeName: Take 001
+      firstFrame: 0
+      lastFrame: 24
+      wrapMode: 0
+      orientationOffsetY: 0
+      level: 0
+      cycleOffset: 0
+      loop: 0
+      hasAdditiveReferencePose: 0
+      loopTime: 1
+      loopBlend: 0
+      loopBlendOrientation: 0
+      loopBlendPositionY: 0
+      loopBlendPositionXZ: 0
+      keepOriginalOrientation: 0
+      keepOriginalPositionY: 1
+      keepOriginalPositionXZ: 0
+      heightFromFeet: 0
+      mirror: 0
+      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
+      curves: []
+      events: []
+      transformMask:
+      - path: 
+        weight: 1
+      - path: AnimalPelvis
+        weight: 1
+      - path: AnimalPelvis/AnimalLLeg1
+        weight: 1
+      - path: AnimalPelvis/AnimalLLeg1/AnimalLLeg2
+        weight: 1
+      - path: AnimalPelvis/AnimalLLeg1/AnimalLLeg2/AnimalLLeg3
+        weight: 1
+      - path: AnimalPelvis/AnimalLLeg1/AnimalLLeg2/AnimalLLeg3/AnimalLLegAnkle
+        weight: 1
+      - path: AnimalPelvis/AnimalRLeg1
+        weight: 1
+      - path: AnimalPelvis/AnimalRLeg1/AnimalRLeg2
+        weight: 1
+      - path: AnimalPelvis/AnimalRLeg1/AnimalRLeg2/AnimalRLeg3
+        weight: 1
+      - path: AnimalPelvis/AnimalRLeg1/AnimalRLeg2/AnimalRLeg3/AnimalRLegAnkle
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalLLegCollarbone
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalLLegCollarbone/AnimalLLeg1
+          1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalLLegCollarbone/AnimalLLeg1
+          1/AnimalLLeg2 1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalLLegCollarbone/AnimalLLeg1
+          1/AnimalLLeg2 1/AnimalLLeg3 1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalLLegCollarbone/AnimalLLeg1
+          1/AnimalLLeg2 1/AnimalLLeg3 1/AnimalLLegAnkle 1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck/AnimalHead
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck/AnimalHead/AnimalEarL
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck/AnimalHead/AnimalEarL/AnimalEarLBone01
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck/AnimalHead/AnimalEarR
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck/AnimalHead/AnimalEarR/AnimalEarRBone01
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalNeck/AnimalHead/AnimalJaw
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalRLegCollarbone
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalRLegCollarbone/AnimalRLeg1
+          1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalRLegCollarbone/AnimalRLeg1
+          1/AnimalRLeg2 1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalRLegCollarbone/AnimalRLeg1
+          1/AnimalRLeg2 1/AnimalRLeg3 1
+        weight: 1
+      - path: AnimalPelvis/AnimalSpine/AnimalRibcage/AnimalRLegCollarbone/AnimalRLeg1
+          1/AnimalRLeg2 1/AnimalRLeg3 1/AnimalRLegAnkle 1
+        weight: 1
+      - path: AnimalPelvis/AnimalTail1
+        weight: 1
+      - path: AnimalPelvis/AnimalTail1/AnimalTail1Bone001
+        weight: 1
+      - path: AnimalPelvis/AnimalTail1/AnimalTail1Bone001/AnimalTail1Bone001Bone001
+        weight: 1
+      maskType: 3
+      maskSource: {instanceID: 0}
+      additiveReferencePoseFrame: 0
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    importBlendShapes: 1
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    optimizeMeshForGPU: 1
+    keepQuads: 0
+    weldVertices: 1
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+  importAnimation: 1
+  copyAvatar: 0
+  humanDescription:
+    serializedVersion: 2
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    rootMotionBoneName: 
+    rootMotionBoneRotation: {x: 0, y: 0, z: 0, w: 1}
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  animationType: 2
+  humanoidOversampling: 1
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
