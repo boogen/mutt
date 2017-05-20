@@ -73,6 +73,9 @@
     <Reference Include="UnityEditor">
       <HintPath>Library\UnityAssemblies\UnityEditor.dll</HintPath>
     </Reference>
+    <Reference Include="Assembly-CSharp-firstpass">
+      <HintPath>Library\ScriptAssemblies\Assembly-CSharp-firstpass.dll</HintPath>
+    </Reference>
     <Reference Include="AmplifyColor">
       <HintPath>Assets\AmplifyColor\Plugins\AmplifyColor.dll</HintPath>
     </Reference>
@@ -84,6 +87,7 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\AmbientSound.cs" />
     <Compile Include="Assets\AmplifyColor\Plugins\AmplifyColorBase.cs" />
     <Compile Include="Assets\AmplifyColor\Plugins\AmplifyColorEffect.cs" />
     <Compile Include="Assets\AmplifyColor\Plugins\AmplifyColorTriggerProxy.cs" />

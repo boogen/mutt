@@ -88,6 +88,9 @@ namespace Kino
 			while (t < animationTime) {
 				t = Mathf.Min(animationTime, t + Time.deltaTime);
 				_falloff = t / animationTime;
+
+
+
 				yield return null;
 			}
 
