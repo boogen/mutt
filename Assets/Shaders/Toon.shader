@@ -1,4 +1,7 @@
-﻿Shader "Toon" 
+﻿// Upgrade NOTE: replaced '_Object2World' with 'unity_ObjectToWorld'
+// Upgrade NOTE: replaced '_World2Object' with 'unity_WorldToObject'
+
+Shader "Toon" 
 {
 	Properties
 	{
@@ -39,8 +42,8 @@
 			vertexOutput vert(vertexInput input)
 			{
 				vertexOutput output;
-				output.normalDir = normalize(mul(float4(input.normal, 0.0), _World2Object).xyz);
-				float4 posWorld = mul(_Object2World, input.vertex);
+				output.normalDir = normalize(mul(float4(input.normal, 0.0), unity_WorldToObject).xyz);
+				float4 posWorld = mul(unity_ObjectToWorld, input.vertex);
 				float3 fragmentToLightSource = (_WorldSpaceCameraPos.xyz - posWorld.xyz);
 				output.lightDir = float4
 				(

@@ -28,9 +28,20 @@ public class Dog2 : MonoBehaviour {
 		rigidbody.useGravity = false;
 	}
 
+	public void Sleep() {
+		Stop();
+	}
+
+
+	public void WakeUp() {
+		
+	}
+
 
 	// Update is called once per frame
 	void Update () {
+
+
 		if (Input.mousePresent) {
 			if (targetSet) {
 				Vector3 diff = target - transform.position;
@@ -45,7 +56,7 @@ public class Dog2 : MonoBehaviour {
 
 					float d = (diffFromDogHouse + newVelocity * Time.deltaTime).magnitude;
 					float dd = diffFromDogHouse.magnitude;
-					if ( d < chainSystem.CableLength + 0.5f || d < dd) {
+					if ( d < chainSystem.CableLength + 1f || d < dd) {
 						Vector3 velocityChange = newVelocity - rigidbody.velocity;
 						velocityChange.y = 0;
 			
@@ -55,6 +66,12 @@ public class Dog2 : MonoBehaviour {
 						Rotate(diff.normalized);
 
 						AnimatorRun();
+
+
+						Game.instance.OnMoved(Time.deltaTime);
+					}
+					else {
+						Stop();
 					}
 
 				}

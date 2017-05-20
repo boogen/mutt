@@ -40,15 +40,7 @@ public class InputManager : MonoBehaviour {
 
 
 		if (Input.mousePresent) {
-			if (Input.GetMouseButton (0)) {
-				RaycastHit hit;
 
-				int mask = 1 << LayerMask.NameToLayer("Terrain");
-				Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-				if (Physics.Raycast(ray, out hit, Mathf.Infinity, mask)) {
-					dog.GetComponent<Dog2>().SetTarget(hit.point);
-				}
-			}
 				
 		}
 		else if (Input.touchCount > 0) {
@@ -61,4 +53,7 @@ public class InputManager : MonoBehaviour {
 		}
 
 	}
+
+
+	
 }
