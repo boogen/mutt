@@ -20,6 +20,8 @@ Shader "Toon"
 			#pragma vertex vert
 			#pragma fragment frag
 
+			#include "UnityCG.cginc"
+
 			uniform float4 _UnlitColor, _LightColor0, _MainTex_ST;
 			uniform float _DiffuseThreshold, _Mult;
 			uniform sampler2D _MainTex;
@@ -51,7 +53,7 @@ Shader "Toon"
 					lerp(1.0 , 1.0 / length(fragmentToLightSource), _WorldSpaceLightPos0.w)
 				);
 				output.pos = mul(UNITY_MATRIX_MVP, input.vertex);
-				output.uv = input.texcoord;
+				output.uv = TRANSFORM_TEX(input.texcoord, _MainTex);
 				return output;
 			}
 
