@@ -1,3 +1,5 @@
+// Upgrade NOTE: replaced '_Object2World' with 'unity_ObjectToWorld'
+
 // Amplify Color - Advanced Color Grading for Unity Pro
 // Copyright (c) Amplify Creations, Lda <info@amplify.pt>
 
@@ -31,7 +33,7 @@ inline float4 CustomObjectToClipPos( in float3 pos )
 #if UNITY_VERSION >= 540
 	return UnityObjectToClipPos( pos );
 #else
-	return mul( UNITY_MATRIX_VP, mul( _Object2World, float4( pos, 1.0 ) ) );
+	return mul( UNITY_MATRIX_VP, mul( unity_ObjectToWorld, float4( pos, 1.0 ) ) );
 #endif
 }
 
