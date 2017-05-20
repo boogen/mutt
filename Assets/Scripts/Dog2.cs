@@ -15,6 +15,8 @@ public class Dog2 : MonoBehaviour {
 	private Vector3 inputAcceleration;
 	private Vector3 velocity = Vector3.zero;
 
+	public UParticleSystem chainSystem;
+
 	public void SetTarget(Vector3 target) {
 		this.target = target;
 		targetSet = true;
@@ -35,18 +37,26 @@ public class Dog2 : MonoBehaviour {
 				diff.y = 0;
 				float distance = diff.magnitude;
 
-				if (distance > 0.1f) {
+				var diffFromDogHouse = new Vector3(transform.position.x - chainSystem.CableStart.position.x, 0f, transform.position.z - chainSystem.CableStart.position.z);
+
+				if (distance > 0.1f ) {
 					diff.Normalize();
 					Vector3 newVelocity = diff * speed;
 
-					Vector3 velocityChange = newVelocity - rigidbody.velocity;
-					velocityChange.y = 0;
-					rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
+					float d = (diffFromDogHouse + newVelocity * Time.deltaTime).magnitude;
+					float dd = diffFromDogHouse.magnitude;
+					Debug.Log(d + " " + dd);
+					if ( d < chainSystem.CableLength + 0.5f || d < dd) {
+						Vector3 velocityChange = newVelocity - rigidbody.velocity;
+						velocityChange.y = 0;
+			
+						rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
 
-					diff.y = 0;
-					Rotate(diff.normalized);
+						diff.y = 0;
+						Rotate(diff.normalized);
 
-					AnimatorRun();
+						AnimatorRun();
+					}
 
 				}
 				else {
@@ -94,7 +104,7 @@ public class Dog2 : MonoBehaviour {
 
 	void Rotate(Vector3 forward) {
 		RaycastHit hit;
-		int mask = 1 << LayerMask.NameToLayer("terrain");
+		int mask = 1 << LayerMask.NameToLayer("Terrain");
 		if (Physics.Raycast(this.transform.position, Vector3.down, out hit, 3f, mask)) {
 			velocity.y = 0;
 
