@@ -45,7 +45,6 @@ public class Dog2 : MonoBehaviour {
 
 					float d = (diffFromDogHouse + newVelocity * Time.deltaTime).magnitude;
 					float dd = diffFromDogHouse.magnitude;
-					Debug.Log(d + " " + dd);
 					if ( d < chainSystem.CableLength + 0.5f || d < dd) {
 						Vector3 velocityChange = newVelocity - rigidbody.velocity;
 						velocityChange.y = 0;

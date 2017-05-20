@@ -20,7 +20,6 @@ public class UParticleSystem : MonoBehaviour {
 
 	#region private Properties
 	private List<FParticle> Particles = new List<FParticle>();
-	private LineRenderer _lineRenderer;
 	private float TimeRemainder = 0f;
 	private float SubstepTime = 0.02f;
 	#endregion
@@ -37,15 +36,7 @@ public class UParticleSystem : MonoBehaviour {
 	void Start() {
 		int NumParticles = NumSegments + 1;
 		Particles.Clear();
-		
-		// Use linerenderer as visual cable representation
-		_lineRenderer = transform.GetComponent<LineRenderer>();
-		if (_lineRenderer == null) {
-			_lineRenderer = gameObject.AddComponent<LineRenderer>();
-		}
-		_lineRenderer.SetVertexCount(NumSegments);
-		_lineRenderer.SetWidth(.2f, .2f);
-		_lineRenderer.SetColors(Color.cyan, Color.blue);
+
 
 		Vector3 Delta = CableEnd.position - CableStart.position;
 
