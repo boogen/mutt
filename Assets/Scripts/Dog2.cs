@@ -9,6 +9,7 @@ public class Dog2 : MonoBehaviour {
 	public float speed = 1f;
 	public float rotationSpeed = 1f;
 	public GameObject mesh;
+	public GameObject digDust;
 
 	Rigidbody rigidbody;
 	Vector3 target = Vector3.zero;
@@ -52,6 +53,33 @@ public class Dog2 : MonoBehaviour {
 
 	public void WakeUp() {
 		
+	}
+
+
+	public void Dig() {
+		Stop();
+
+		StartCoroutine(DigCo());
+		animator.SetTrigger("Dig");
+
+	}
+
+	IEnumerator DigCo() {
+		yield return new WaitForSeconds(0.5f);
+		FMODUnity.RuntimeManager.PlayOneShot("event:/SFX/Dog/Dig", transform.position);
+		digDust.SetActive(true);
+	}
+
+	public void Eat() {
+		digDust.SetActive(false);
+		Debug.Log("EAT");
+		animator.SetTrigger("Eat");
+	}
+
+	public void Nothing() {
+		digDust.SetActive(false);
+		Debug.Log("NOTHING");
+		animator.SetTrigger("Nothing");
 	}
 
 

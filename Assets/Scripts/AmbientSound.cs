@@ -5,7 +5,7 @@ using UnityEngine;
 public class AmbientSound : MonoBehaviour {
 
     [FMODUnity.EventRef]
-    public string music = "event:Soundtrack/drone";
+    public string music = "event:Soundtrack/guitar";
     private FMOD.Studio.ParameterInstance Filter;
     private FMOD.Studio.EventInstance Soundtrack;
 
@@ -46,6 +46,6 @@ public class AmbientSound : MonoBehaviour {
     {
         birdsInt.setValue(bInt);
         rainInt.setValue(rInt);
-        Filter.setValue(rInt);
+        //Filter.setValue(rInt);
     }
 }

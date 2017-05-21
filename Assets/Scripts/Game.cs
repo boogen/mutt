@@ -11,6 +11,7 @@ public class Game : MonoBehaviour {
 		WALKING,
 		SLEEPING,
 		BARK,
+		DIG,
 		DEAD
 	}
 
@@ -52,10 +53,13 @@ public class Game : MonoBehaviour {
 	public float rainStartTime = 30f;
 	private float gameTime = 0f;
 
+	private float lastDistantBarkTime = 0f;
+	private float lastBark = 0f;
 
 	void Awake() {
 		instance = this;
 		camera = Camera.main;
+		lastDistantBarkTime = Time.realtimeSinceStartup;
 	}
 
 	// Use this for initialization
@@ -79,15 +83,69 @@ public class Game : MonoBehaviour {
 			worldCanvas.gameObject.SetActive(false);
 			dog.GetComponent<Dog2>().OnBark();
 		});
+
+
+		dig.onClick.AddListener( () => {
+			OnDig();
+		});
 	}
 
+
+	void OnDig() {
+		if (state == State.WALKING) {
+			state = State.DIG;
+			worldCanvas.gameObject.SetActive(false);
+			dog.GetComponent<Dog2>().Dig();
+
+			GlobalSettings.instance.currentTiredness = Mathf.Max(GlobalSettings.instance.currentTiredness - GlobalSettings.instance.digEnergyCost, 0);
+		}
+	}
 
 	public void OnBarkFinished() {
 		if (state == State.BARK) {
 			state = State.WALKING;
 			worldCanvas.gameObject.SetActive(true);
+
+			if (Time.realtimeSinceStartup < lastDistantBarkTime + GlobalSettings.instance.timeForBarkAnswer && lastBark < lastDistantBarkTime) {
+				GlobalSettings.instance.currentHappiness = Mathf.Min(1f, GlobalSettings.instance.currentHappiness + GlobalSettings.instance.barkWithAnswerRenewPercent);
+			}
+			else {
+				GlobalSettings.instance.currentHappiness = Mathf.Min(1f, GlobalSettings.instance.currentHappiness + GlobalSettings.instance.barkNoAnswerRenewPercent);
+			}
+
+			lastBark = Time.realtimeSinceStartup;
 		}
 	}	
+
+	public void OnDigFinished() {
+		if (state == State.DIG) {
+
+
+			if (Random.value <= GlobalSettings.instance.boneChance) {
+				dog.GetComponent<Dog2>().Eat();
+			}
+			else {
+				dog.GetComponent<Dog2>().Nothing();
+			}
+		}
+	}
+
+	public void OnEatFinished() {
+		if (state == State.DIG) {
+			state = State.WALKING;
+			worldCanvas.gameObject.SetActive(true);
+
+			GlobalSettings.instance.currentHunger = Mathf.Min(1f, GlobalSettings.instance.currentHunger + GlobalSettings.instance.boneRenewPercent);
+		}
+	}
+
+	public void OnNothingFinished() {
+		if (state == State.DIG) {
+			state = State.WALKING;
+			worldCanvas.gameObject.SetActive(true);
+		}
+		
+	}
 
 	void Drink() {
 		puddle.GetComponent<Puddle>().NextState();
@@ -136,7 +194,7 @@ public class Game : MonoBehaviour {
 
 
 		dog.GetComponent<Dog2>().WakeUp();
-		GlobalSettings.instance.currentTiredness = Mathf.Min(1f, GlobalSettings.instance.currentTiredness + 0.05f);
+		GlobalSettings.instance.currentTiredness = Mathf.Min(1f, GlobalSettings.instance.currentTiredness + GlobalSettings.instance.sleepRenewPercent);
 
 		state = State.WALKING;
 	}
@@ -165,6 +223,7 @@ public class Game : MonoBehaviour {
 
 		if (state == State.WALKING) {
 			UpdateInput();
+			UpdateButtons();
 		}
 
 
@@ -183,8 +242,17 @@ public class Game : MonoBehaviour {
 			rainingCache = isRaining;
 			StartCoroutine(RainCo());
 		}
+
+		UpdateBarks();
 	}
 
+
+	void UpdateBarks() {
+		if (lastDistantBarkTime + GlobalSettings.instance.distantBarkTime < Time.realtimeSinceStartup) {
+			lastDistantBarkTime = Time.realtimeSinceStartup;
+			FMODUnity.RuntimeManager.PlayOneShot("event:/SFX/Atmo/distBurking", Vector3.zero);
+		}
+	}
 
 	IEnumerator RainCo() {
 		float t = 0f;
@@ -292,6 +360,15 @@ public class Game : MonoBehaviour {
 					}
 				}
 			}
+		}
+	}
+
+	void UpdateButtons() {
+		if (!sleep.gameObject.activeSelf && !bark.gameObject.activeSelf && !drink.gameObject.activeSelf) {
+			dig.gameObject.SetActive(true);
+		}
+		else {
+			dig.gameObject.SetActive(false);
 		}
 	}
 

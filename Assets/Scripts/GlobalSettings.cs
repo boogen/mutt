@@ -10,6 +10,18 @@ public class GlobalSettings : MonoBehaviour {
 	public float hungerTime = 300f;
 	public float tirednessTime = 300f;
 
+	public float sleepRenewPercent = 0.5f;
+	public float boneRenewPercent = 0.25f;
+	public float barkNoAnswerRenewPercent = 0.05f;
+	public float barkWithAnswerRenewPercent = 0.4f;
+
+
+	public float distantBarkTime = 5f;
+	public float timeForBarkAnswer = 5f;
+
+	public float boneChance = 0.5f;
+
+	public float digEnergyCost = 0.1f;
 
 	public float currentHappiness = 1f;
 	public float currentHunger = 1f;
