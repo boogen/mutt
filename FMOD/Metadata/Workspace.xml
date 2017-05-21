@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.08.00">
+    <object class="Workspace" id="{4f2ac6ee-0d04-4ecd-a0b6-85cc4ecbc68e}">
+        <relationship name="masterEventFolder">
+            <destination>{5837b0f2-06d3-4823-888c-ff2c9f302c61}</destination>
+        </relationship>
+        <relationship name="masterTagFolder">
+            <destination>{1dde5126-76fa-4e6e-88eb-d58206d3e9ea}</destination>
+        </relationship>
+        <relationship name="masterBankFolder">
+            <destination>{71e99690-9655-46ff-ad19-cb4c983868f6}</destination>
+        </relationship>
+        <relationship name="masterAssetFolder">
+            <destination>{3bbef0d4-06f3-494f-b395-653f2f105a4a}</destination>
+        </relationship>
+        <relationship name="mixer">
+            <destination>{8489f45c-9a09-41ee-be65-53e777eebe50}</destination>
+        </relationship>
+        <relationship name="platforms">
+            <destination>{2590e1ce-b1bc-4cb1-8a3b-0db5c18d9c0d}</destination>
+        </relationship>
+    </object>
+    <object class="Platform" id="{2590e1ce-b1bc-4cb1-8a3b-0db5c18d9c0d}">
+        <property name="hardwareType">
+            <value>0</value>
+        </property>
+        <property name="name">
+            <value>Desktop</value>
+        </property>
+        <property name="subDirectory">
+            <value>Desktop</value>
+        </property>
+        <property name="speakerFormat">
+            <value>6</value>
+        </property>
+    </object>
+</objects>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.08.00">
+    <object class="MixerReturn" id="{6b72e44d-dce2-458f-b200-05ae3ec20b8c}">
+        <property name="overridingInputFormat">
+            <value>2</value>
+        </property>
+        <property name="inputFormatOverridden">
+            <value>true</value>
+        </property>
+        <property name="name">
+            <value>Reverb</value>
+        </property>
+        <relationship name="effectChain">
+            <destination>{2deb57d9-aec8-430e-be84-655e3024e78d}</destination>
+        </relationship>
+        <relationship name="panner">
+            <destination>{8c14e23e-47d7-4a6f-8d20-fa78ccd41780}</destination>
+        </relationship>
+        <relationship name="output">
+            <destination>{859925d4-2727-4427-9e74-ccdfc9ce4b3f}</destination>
+        </relationship>
+    </object>
+    <object class="MixerBusEffectChain" id="{2deb57d9-aec8-430e-be84-655e3024e78d}">
+        <relationship name="effects">
+            <destination>{102b5aaa-a18f-48a5-a46f-9bd5786ce362}</destination>
+            <destination>{f44e51d2-6f71-46c4-a1b5-dc0b84a8f284}</destination>
+        </relationship>
+    </object>
+    <object class="MixerBusPanner" id="{8c14e23e-47d7-4a6f-8d20-fa78ccd41780}"/>
+    <object class="SFXReverbEffect" id="{102b5aaa-a18f-48a5-a46f-9bd5786ce362}">
+        <property name="wetLevel">
+            <value>0</value>
+        </property>
+        <property name="dryLevel">
+            <value>-80</value>
+        </property>
+    </object>
+    <object class="MixerBusFader" id="{f44e51d2-6f71-46c4-a1b5-dc0b84a8f284}"/>
+</objects>

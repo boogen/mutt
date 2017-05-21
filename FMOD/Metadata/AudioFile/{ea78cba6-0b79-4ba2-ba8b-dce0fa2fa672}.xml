@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.08.00">
+    <object class="AudioFile" id="{ea78cba6-0b79-4ba2-ba8b-dce0fa2fa672}">
+        <property name="assetPath">
+            <value>Ambiences.wav</value>
+        </property>
+        <property name="isStreaming">
+            <value>true</value>
+        </property>
+        <property name="frequencyInKHz">
+            <value>44.0999985</value>
+        </property>
+        <property name="channelCount">
+            <value>2</value>
+        </property>
+        <property name="length">
+            <value>33.993741496598638</value>
+        </property>
+        <relationship name="masterAssetFolder">
+            <destination>{3bbef0d4-06f3-494f-b395-653f2f105a4a}</destination>
+        </relationship>
+    </object>
+</objects>
