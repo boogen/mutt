@@ -33,14 +33,11 @@ public class UParticleSystem : MonoBehaviour {
 	public float GravityModifier = 1f;
 
 
-	public Vector3[] positions;
 
 	#region Unity Methods
 	void Start() {
 		int NumParticles = NumSegments + 1;
 		Particles.Clear();
-		positions = new Vector3[NumParticles];
-		//3.824715 0.110192 -1.121457
 
 		Vector3 Delta = CableEnd.position - CableStart.position;
 
@@ -53,9 +50,8 @@ public class UParticleSystem : MonoBehaviour {
 			Vector3 InitializePosition = CableStart.transform.position + (Alpha * Delta);
 
 			FParticle particle = newTransform.GetComponent<FParticle>();
-			newTransform.position = positions[ParticleIndex];
-			particle.position = positions[ParticleIndex];
-			particle.OldPosition = positions[ParticleIndex];
+			particle.position = InitializePosition;
+			particle.OldPosition = InitializePosition;
 			particle.transform.parent = this.transform;
 			particle.name = "Particle_0" + ParticleIndex.ToString();
 			Particles.Add(particle);
@@ -88,9 +84,6 @@ public class UParticleSystem : MonoBehaviour {
 		SetAngles();
 
 
-		for (int i = 0; i < Particles.Count; ++i) {
-			positions[i] = Particles[i].position;
-		}
 	}
 	#endregion
 

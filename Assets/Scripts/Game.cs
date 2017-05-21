@@ -9,12 +9,15 @@ public class Game : MonoBehaviour {
 
 	enum State {
 		WALKING,
-		SLEEPING
+		SLEEPING,
+		DEAD
 	}
 
 	public static Game instance;
 
 	public GameObject dog;
+
+	public GameObject progressBars;
 
 	public RectTransform happinessProgressbar;
 	public RectTransform hungerProgressbar;
@@ -24,16 +27,34 @@ public class Game : MonoBehaviour {
 	public Button bark;
 	public Button dig;
 	public Button drink;
+	public Button replay;
+	public Text died;
 
 	public GameObject canvas;
 	public GameObject worldCanvas;
 
 
+	public BezierCurve bezier;
+	public float deathTime = 2f;
+
 	private State state = State.WALKING;
 	private GameObject puddle;
+	private Camera camera;
+
+	public ParticleSystem rain;
+	public ParticleSystem ripples;
+
+	public bool isRaining = false;
+
+	private bool rainingCache = false;
+
+	public float rainStartTime = 30f;
+	private float gameTime = 0f;
+
 
 	void Awake() {
 		instance = this;
+		camera = Camera.main;
 	}
 
 	// Use this for initialization
@@ -46,6 +67,10 @@ public class Game : MonoBehaviour {
 
 		drink.onClick.AddListener( () => {
 			Drink();
+		});
+
+		replay.onClick.AddListener(() => {
+			Application.LoadLevel(0);
 		});
 	}
 
@@ -110,7 +135,10 @@ public class Game : MonoBehaviour {
 			tirednessProgressbar.GetComponent<Progress>().Animate();
 		}
 	}
-	
+
+
+
+	float t = 0f;
 	// Update is called once per frame
 	void Update () {
 		var g = GlobalSettings.instance;
@@ -125,6 +153,103 @@ public class Game : MonoBehaviour {
 			UpdateInput();
 		}
 
+
+		if (g.currentHunger <= 0 || g.currentHappiness <= 0 || g.currentTiredness <= 0) {
+			Die();
+		}
+
+
+
+		gameTime += Time.deltaTime;
+		if (gameTime >= rainStartTime && !isRaining) {
+			isRaining = true;
+		}
+
+		if (isRaining && !rainingCache) {
+			rainingCache = isRaining;
+			StartCoroutine(RainCo());
+		}
+	}
+
+
+	IEnumerator RainCo() {
+		float t = 0f;
+		float time = 30f;
+
+		rain.gameObject.SetActive(true);
+		var e1 = rain.emission;
+		var r1 = e1.rateOverTime;
+		r1.constant = 0f;
+		e1.rateOverTime = r1;
+
+
+		var e2 = ripples.emission;
+		var r2 = e2.rateOverTime;
+		r2.constant = 0f;
+		e2.rateOverTime = r1;
+
+
+		while (t < time) {
+			t += Time.deltaTime;
+
+			float p = Mathf.Min(1f, t / time);
+
+			camera.GetComponent<AmplifyColorEffect>().BlendAmount = 1 - p;
+			r1 = e1.rateOverTime;
+			r1.constant = p * 200;
+			e1.rateOverTime = r1;
+
+			r2 = e2.rateOverTime;
+			r2.constant = p * 50;
+			e2.rateOverTime = r2;
+
+
+			var sound = camera.GetComponent<AmbientSound>();
+			sound.bInt = p;
+			sound.rInt = p;
+			yield return null;
+
+		}
+
+
+
+	}
+
+	void Die() {
+		if (state != State.DEAD) {
+			state = State.DEAD;
+
+			died.gameObject.SetActive(true);
+
+			StartCoroutine(DieCo());
+		}
+	}
+
+
+	IEnumerator DieCo() {
+
+		progressBars.SetActive(false);
+		worldCanvas.SetActive(false);
+		
+		float t = 0f;
+		bezier.points[1].position = dog.transform.position ;
+
+
+		while (t < deathTime) {
+			camera.transform.position = bezier.GetPointAt(t / (1.75f * deathTime ) );
+
+			camera.transform.GetComponent<AmplifyColorEffect>().BlendAmount = 1 - t / deathTime;
+			t += Time.deltaTime;
+
+			camera.GetComponent<Vignette>().middle = camera.WorldToViewportPoint(dog.transform.position);
+			camera.GetComponent<Vignette>().intensity = t / (2 * deathTime);
+
+			yield return null;
+		}
+
+		yield return new WaitForSeconds(2f);
+
+		replay.gameObject.SetActive(true);
 	}
 
 

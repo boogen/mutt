@@ -17,6 +17,9 @@ public class Dog2 : MonoBehaviour {
 
 	public UParticleSystem chainSystem;
 
+
+	public Animator animator;
+
 	public void SetTarget(Vector3 target) {
 		this.target = target;
 		targetSet = true;
@@ -49,7 +52,6 @@ public class Dog2 : MonoBehaviour {
 				float distance = diff.magnitude;
 
 				var diffFromDogHouse = new Vector3(transform.position.x - chainSystem.CableStart.position.x, 0f, transform.position.z - chainSystem.CableStart.position.z);
-
 				if (distance > 0.1f ) {
 					diff.Normalize();
 					Vector3 newVelocity = diff * speed;
@@ -106,7 +108,7 @@ public class Dog2 : MonoBehaviour {
 			}
 			else {
 				
-				GetComponent<Animator>().SetBool("Running", false);
+				animator.SetBool("Walk", false);
 				rigidbody.useGravity = false;
 			}
 		}
@@ -114,14 +116,14 @@ public class Dog2 : MonoBehaviour {
 	}
 
 	void AnimatorRun() {
-		GetComponent<Animator>().SetBool("Running", true);
-		GetComponent<Animator>().speed = Mathf.Clamp(rigidbody.velocity.magnitude / speed, 0.5f, 1f);
+		animator.SetBool("Walk", true);
+		animator.speed = Mathf.Clamp(rigidbody.velocity.magnitude / speed, 0.5f, 1f);
 	}
 
 	void Rotate(Vector3 forward) {
 		RaycastHit hit;
 		int mask = 1 << LayerMask.NameToLayer("Terrain");
-		if (Physics.Raycast(this.transform.position, Vector3.down, out hit, 3f, mask)) {
+		if (Physics.Raycast(this.transform.position + new Vector3(0, 0.1f, 0), Vector3.down, out hit, 3f, mask)) {
 			velocity.y = 0;
 
 			var right = Vector3.Cross(hit.normal, forward);
@@ -137,7 +139,7 @@ public class Dog2 : MonoBehaviour {
 		rigidbody.AddForce(-rigidbody.velocity, ForceMode.VelocityChange);
 		rigidbody.angularVelocity = Vector3.zero;
 		targetSet = false;
-		GetComponent<Animator>().SetBool("Running", false);
+		animator.SetBool("Walk", false);
 		rigidbody.useGravity = false;
 	}
 
