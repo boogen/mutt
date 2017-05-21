@@ -87,7 +87,6 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\AmbientSound.cs" />
     <Compile Include="Assets\AmplifyColor\Plugins\AmplifyColorBase.cs" />
     <Compile Include="Assets\AmplifyColor\Plugins\AmplifyColorEffect.cs" />
     <Compile Include="Assets\AmplifyColor\Plugins\AmplifyColorTriggerProxy.cs" />
@@ -105,6 +104,7 @@
     <Compile Include="Assets\GoogleVR\Scripts\Audio\FmodGvrAudioRoom.cs" />
     <Compile Include="Assets\Kino\Bokeh\Bokeh.cs" />
     <Compile Include="Assets\Kino\Vignette\Vignette.cs" />
+    <Compile Include="Assets\Scripts\AmbientSound.cs" />
     <Compile Include="Assets\Scripts\BarkTrigger.cs" />
     <Compile Include="Assets\Scripts\Billboard.cs" />
     <Compile Include="Assets\Scripts\Dog2.cs" />

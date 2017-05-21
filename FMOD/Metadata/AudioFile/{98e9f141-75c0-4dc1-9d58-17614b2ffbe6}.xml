@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.08.00">
+    <object class="AudioFile" id="{98e9f141-75c0-4dc1-9d58-17614b2ffbe6}">
+        <property name="assetPath">
+            <value>s4loop2.wav</value>
+        </property>
+        <property name="isStreaming">
+            <value>true</value>
+        </property>
+        <property name="frequencyInKHz">
+            <value>44.0999985</value>
+        </property>
+        <property name="channelCount">
+            <value>2</value>
+        </property>
+        <property name="length">
+            <value>34</value>
+        </property>
+        <relationship name="masterAssetFolder">
+            <destination>{3bbef0d4-06f3-494f-b395-653f2f105a4a}</destination>
+        </relationship>
+    </object>
+</objects>
