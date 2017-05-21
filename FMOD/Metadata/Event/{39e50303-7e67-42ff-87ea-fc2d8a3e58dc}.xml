@@ -97,6 +97,7 @@
         </property>
         <relationship name="modulators">
             <destination>{5c0a91f7-ebe5-4a67-967b-8e2aaab1dfda}</destination>
+            <destination>{27dcd351-3772-4f0f-9bea-09f5ce287547}</destination>
         </relationship>
         <relationship name="sounds">
             <destination>{44c48f25-6f71-4afd-881e-8d6f5a7b75c7}</destination>
@@ -133,7 +134,15 @@
             <value>pitch</value>
         </property>
         <property name="amount">
-            <value>3</value>
+            <value>4.5</value>
+        </property>
+    </object>
+    <object class="RandomizerModulator" id="{27dcd351-3772-4f0f-9bea-09f5ce287547}">
+        <property name="nameOfPropertyBeingModulated">
+            <value>volume</value>
+        </property>
+        <property name="amount">
+            <value>8</value>
         </property>
     </object>
     <object class="SingleSound" id="{44c48f25-6f71-4afd-881e-8d6f5a7b75c7}">
@@ -163,11 +172,33 @@
     </object>
     <object class="MixerBusEffectChain" id="{0f40d530-198e-48ae-812c-7339f6823287}">
         <relationship name="effects">
+            <destination>{a140fcce-3325-45b6-a83b-37735ef0cba8}</destination>
             <destination>{e182c85a-ea75-42a0-8499-8ad8482aec0e}</destination>
+            <destination>{0626f1ba-be9c-4086-bb03-4b87c4252cad}</destination>
         </relationship>
     </object>
-    <object class="MixerBusPanner" id="{e4eb249f-b6c6-484d-98df-15ec49b9deca}"/>
+    <object class="MixerBusPanner" id="{e4eb249f-b6c6-484d-98df-15ec49b9deca}">
+        <property name="outputFormatOverridden">
+            <value>true</value>
+        </property>
+    </object>
     <object class="MixerBusFader" id="{00ac1d2d-62cd-450d-a762-8bf896dc471f}"/>
     <object class="SpatialiserEffect" id="{5137ce1e-8e28-43ae-95ba-b65f8c61f304}"/>
+    <object class="LowpassEffect" id="{a140fcce-3325-45b6-a83b-37735ef0cba8}">
+        <property name="cutoff">
+            <value>2700</value>
+        </property>
+        <property name="resonance">
+            <value>1.25999999</value>
+        </property>
+    </object>
     <object class="MixerBusFader" id="{e182c85a-ea75-42a0-8499-8ad8482aec0e}"/>
+    <object class="LimiterEffect" id="{0626f1ba-be9c-4086-bb03-4b87c4252cad}">
+        <property name="boost">
+            <value>8.49999905</value>
+        </property>
+        <property name="release">
+            <value>42</value>
+        </property>
+    </object>
 </objects>
