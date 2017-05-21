@@ -186,6 +186,7 @@
             <destination>{b5c23757-c11d-4f29-85e0-501c9d641ee8}</destination>
             <destination>{81833330-9810-4c5b-9702-939c1e505226}</destination>
             <destination>{864d0834-2ccb-4829-8452-ebff830b9508}</destination>
+            <destination>{9b23e15b-176a-42af-9458-b816e4ed0f37}</destination>
         </relationship>
     </object>
     <object class="AutomationCurve" id="{106c18fd-68a8-495b-a9c1-497f8e27ff30}">
@@ -200,6 +201,7 @@
             <destination>{f2d86aec-ff1f-4fe3-b020-b7211dcdea0f}</destination>
             <destination>{35666456-cdcf-457f-a425-9333e7fa8e4b}</destination>
             <destination>{27b8db6f-a76f-4eaf-8b30-450d555f829c}</destination>
+            <destination>{06cecf9d-2989-44f9-aab7-93bd22af3056}</destination>
         </relationship>
     </object>
     <object class="MixerBusEffectChain" id="{a3a8063a-32c1-4b01-98ad-824f2895d966}">
@@ -225,7 +227,7 @@
             <value>22000</value>
         </property>
         <property name="curveShape">
-            <value>0.263597399</value>
+            <value>-0.236817256</value>
         </property>
     </object>
     <object class="AutomationPoint" id="{81833330-9810-4c5b-9702-939c1e505226}">
@@ -233,7 +235,7 @@
             <value>1</value>
         </property>
         <property name="value">
-            <value>727.173889</value>
+            <value>10</value>
         </property>
     </object>
     <object class="AutomationPoint" id="{864d0834-2ccb-4829-8452-ebff830b9508}">
@@ -241,10 +243,18 @@
             <value>0.80451126900923398</value>
         </property>
         <property name="value">
-            <value>8728.25977</value>
+            <value>613.043457</value>
         </property>
         <property name="curveShape">
             <value>0.256314039</value>
+        </property>
+    </object>
+    <object class="AutomationPoint" id="{9b23e15b-176a-42af-9458-b816e4ed0f37}">
+        <property name="position">
+            <value>0.20623117318991877</value>
+        </property>
+        <property name="value">
+            <value>1043.47827</value>
         </property>
     </object>
     <object class="AutomationPoint" id="{92f4e131-b80f-4548-b531-7bdac17d31fb}">
@@ -254,16 +264,19 @@
         <property name="value">
             <value>1</value>
         </property>
+        <property name="curveShape">
+            <value>-0.815055192</value>
+        </property>
     </object>
     <object class="AutomationPoint" id="{3b127eec-1cef-4f59-bd79-ec057391b557}">
         <property name="position">
-            <value>0.5563909774436091</value>
+            <value>0.17412798050171308</value>
         </property>
         <property name="value">
-            <value>1</value>
+            <value>1.5869565</value>
         </property>
         <property name="curveShape">
-            <value>0.632094979</value>
+            <value>0.316047609</value>
         </property>
     </object>
     <object class="AutomationPoint" id="{27bb70f7-770e-45e8-9f49-ea5a82934eb8}">
@@ -284,10 +297,10 @@
     </object>
     <object class="AutomationPoint" id="{35666456-cdcf-457f-a425-9333e7fa8e4b}">
         <property name="position">
-            <value>0.89774436090225573</value>
+            <value>0.86563426915913655</value>
         </property>
         <property name="value">
-            <value>0</value>
+            <value>-48.5239105</value>
         </property>
         <property name="curveShape">
             <value>0.301150709</value>
@@ -299,6 +312,17 @@
         </property>
         <property name="value">
             <value>-80</value>
+        </property>
+    </object>
+    <object class="AutomationPoint" id="{06cecf9d-2989-44f9-aab7-93bd22af3056}">
+        <property name="position">
+            <value>0.14373088685015289</value>
+        </property>
+        <property name="value">
+            <value>-19.8321743</value>
+        </property>
+        <property name="curveShape">
+            <value>1</value>
         </property>
     </object>
     <object class="MixerBusFader" id="{4b1c5e7d-852b-4d96-9c35-f4d1ad056af2}"/>
