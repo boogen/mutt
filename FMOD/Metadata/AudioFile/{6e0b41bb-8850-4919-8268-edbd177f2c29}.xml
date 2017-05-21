@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.01.08.00">
+    <object class="AudioFile" id="{6e0b41bb-8850-4919-8268-edbd177f2c29}">
+        <property name="assetPath">
+            <value>dig.wav</value>
+        </property>
+        <property name="frequencyInKHz">
+            <value>44.0999985</value>
+        </property>
+        <property name="channelCount">
+            <value>2</value>
+        </property>
+        <property name="length">
+            <value>1.2</value>
+        </property>
+        <relationship name="masterAssetFolder">
+            <destination>{3bbef0d4-06f3-494f-b395-653f2f105a4a}</destination>
+        </relationship>
+    </object>
+</objects>
