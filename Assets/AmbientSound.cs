@@ -4,6 +4,12 @@ using UnityEngine;
 
 public class AmbientSound : MonoBehaviour {
 
+    [FMODUnity.EventRef]
+    public string music = "event:Soundtrack/drone";
+    private FMOD.Studio.ParameterInstance Filter;
+    private FMOD.Studio.EventInstance Soundtrack;
+
+
     [Range(0.0f, 1.0f)]
     public float bInt;
 
@@ -29,6 +35,10 @@ public class AmbientSound : MonoBehaviour {
         Rain = FMODUnity.RuntimeManager.CreateInstance(rainSound);
         Rain.getParameter("rainInt", out rainInt);
         Rain.start();
+
+        Soundtrack = FMODUnity.RuntimeManager.CreateInstance(music);
+        Soundtrack.getParameter("Filter", out Filter);
+        Soundtrack.start();
 	}
 	
 	// Update is called once per frame
@@ -36,5 +46,6 @@ public class AmbientSound : MonoBehaviour {
     {
         birdsInt.setValue(bInt);
         rainInt.setValue(rInt);
+        Filter.setValue(rInt);
     }
 }
