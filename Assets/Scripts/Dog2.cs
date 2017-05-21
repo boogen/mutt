@@ -4,6 +4,8 @@ using System.Collections;
 [RequireComponent(typeof(Rigidbody))]
 public class Dog2 : MonoBehaviour {
 
+	public float walkSpeed = 3f;
+	public float runSpeed = 6f;
 	public float speed = 1f;
 	public float rotationSpeed = 1f;
 	public GameObject mesh;
@@ -21,9 +23,20 @@ public class Dog2 : MonoBehaviour {
 	public Animator animator;
 
 	public void SetTarget(Vector3 target) {
+		var v1 = (this.target - transform.position).normalized;
+		var v2 = (target - transform.position).normalized;
+		float cross = Mathf.Abs(v1.x * v2.z - v1.z * v2.x);
+
+	
+
+		if (!targetSet || cross >= 0.2f) {
+			OnMoveStart();
+		}
+
 		this.target = target;
 		targetSet = true;
 		rigidbody.useGravity = true;
+	
 	}
 	// Use this for initialization
 	void Start () {
@@ -35,6 +48,7 @@ public class Dog2 : MonoBehaviour {
 		Stop();
 	}
 
+	
 
 	public void WakeUp() {
 		
@@ -44,6 +58,12 @@ public class Dog2 : MonoBehaviour {
 	// Update is called once per frame
 	void Update () {
 
+		float p = Mathf.Max(0f, (GlobalSettings.instance.currentTiredness - 0.25f) / 0.75f);
+		if (p <= 0.1f) {
+			p = 0f;
+		}
+		speed = walkSpeed + (runSpeed - walkSpeed) * p;
+		animator.SetFloat("RunBlend", p);
 
 		if (Input.mousePresent) {
 			if (targetSet) {
@@ -61,7 +81,8 @@ public class Dog2 : MonoBehaviour {
 					if ( d < chainSystem.CableLength + 1f || d < dd) {
 						Vector3 velocityChange = newVelocity - rigidbody.velocity;
 						velocityChange.y = 0;
-			
+
+
 						rigidbody.AddForce(velocityChange, ForceMode.VelocityChange);
 
 						diff.y = 0;
@@ -108,16 +129,42 @@ public class Dog2 : MonoBehaviour {
 			}
 			else {
 				
-				animator.SetBool("Walk", false);
+				animator.SetBool("Run", false);
 				rigidbody.useGravity = false;
 			}
 		}
 			
 	}
 
+	public void OnBark() {
+		Stop();
+		animator.SetTrigger("Bark");
+
+
+		StartCoroutine(BarkCo());
+
+
+	}
+
+	IEnumerator BarkCo() {
+		yield return new WaitForSeconds(1.75f);
+		FMODUnity.RuntimeManager.PlayOneShot("event:/SFX/Dog/Burk", transform.position);
+	}
+		
+
+
+	void OnMoveStart() {
+		FMODUnity.RuntimeManager.PlayOneShot("event:/SFX/Dog/Chain", transform.position);
+	}
+
 	void AnimatorRun() {
-		animator.SetBool("Walk", true);
-		animator.speed = Mathf.Clamp(rigidbody.velocity.magnitude / speed, 0.5f, 1f);
+		if (true || rigidbody.velocity.magnitude >= 0.5f) {
+			animator.SetBool("Run", true);
+			animator.speed = Mathf.Clamp(rigidbody.velocity.magnitude / speed, 0.5f, 1f);
+		}
+		else {
+			animator.SetBool("Run", false);
+		}
 	}
 
 	void Rotate(Vector3 forward) {
@@ -139,7 +186,7 @@ public class Dog2 : MonoBehaviour {
 		rigidbody.AddForce(-rigidbody.velocity, ForceMode.VelocityChange);
 		rigidbody.angularVelocity = Vector3.zero;
 		targetSet = false;
-		animator.SetBool("Walk", false);
+		animator.SetBool("Run", false);
 		rigidbody.useGravity = false;
 	}
 

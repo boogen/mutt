@@ -10,6 +10,7 @@ public class Game : MonoBehaviour {
 	enum State {
 		WALKING,
 		SLEEPING,
+		BARK,
 		DEAD
 	}
 
@@ -72,8 +73,21 @@ public class Game : MonoBehaviour {
 		replay.onClick.AddListener(() => {
 			Application.LoadLevel(0);
 		});
+
+		bark.onClick.AddListener( () => {
+			state = State.BARK;
+			worldCanvas.gameObject.SetActive(false);
+			dog.GetComponent<Dog2>().OnBark();
+		});
 	}
 
+
+	public void OnBarkFinished() {
+		if (state == State.BARK) {
+			state = State.WALKING;
+			worldCanvas.gameObject.SetActive(true);
+		}
+	}	
 
 	void Drink() {
 		puddle.GetComponent<Puddle>().NextState();
