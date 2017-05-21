@@ -100,6 +100,9 @@
         </relationship>
     </object>
     <object class="EventMixerGroup" id="{d311181b-b4d2-484a-a561-4d03578a7c62}">
+        <property name="volume">
+            <value>1.5</value>
+        </property>
         <property name="name">
             <value>Audio 1</value>
         </property>
@@ -123,11 +126,29 @@
     <object class="MixerBusFader" id="{f4b34169-3f45-4fad-ad70-ccdbaa3560eb}"/>
     <object class="MixerBusEffectChain" id="{e3868f5b-935f-4037-8829-3d3a19bf2634}">
         <relationship name="effects">
+            <destination>{3cf80002-738f-4d71-925f-729bcee77ba3}</destination>
             <destination>{28ab62cb-8a95-4167-a8e7-6e74aa2bd365}</destination>
+            <destination>{212ffe3a-551b-47cd-98c2-9f9249a5085a}</destination>
         </relationship>
     </object>
     <object class="MixerBusPanner" id="{8be0a01c-01cd-4ce9-9e7f-757c33eda255}"/>
     <object class="MixerBusFader" id="{2a18b81d-2a99-4496-ad56-1e89a35c3ea6}"/>
     <object class="SpatialiserEffect" id="{4ae773b1-394b-4a4d-9d49-f79a703462d7}"/>
+    <object class="ThreeEQEffect" id="{3cf80002-738f-4d71-925f-729bcee77ba3}">
+        <property name="lowGain">
+            <value>1</value>
+        </property>
+        <property name="midGain">
+            <value>-4</value>
+        </property>
+        <property name="highGain">
+            <value>-12</value>
+        </property>
+    </object>
     <object class="MixerBusFader" id="{28ab62cb-8a95-4167-a8e7-6e74aa2bd365}"/>
+    <object class="LimiterEffect" id="{212ffe3a-551b-47cd-98c2-9f9249a5085a}">
+        <property name="boost">
+            <value>8.29999924</value>
+        </property>
+    </object>
 </objects>
