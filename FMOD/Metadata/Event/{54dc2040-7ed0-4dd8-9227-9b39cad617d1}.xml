@@ -528,7 +528,7 @@
             <value>0.15939849624060154</value>
         </property>
         <property name="value">
-            <value>-12.0434799</value>
+            <value>-14.0434799</value>
         </property>
     </object>
     <object class="AutomationPoint" id="{835e2008-6fd3-4411-9dec-f5f4fd06e9db}">
@@ -536,7 +536,7 @@
             <value>0</value>
         </property>
         <property name="value">
-            <value>-80</value>
+            <value>-73.3333359</value>
         </property>
         <property name="curveShape">
             <value>0.14406243</value>
@@ -547,7 +547,7 @@
             <value>1</value>
         </property>
         <property name="value">
-            <value>0</value>
+            <value>-2</value>
         </property>
     </object>
     <object class="CompressorEffect" id="{ae9c4ca5-1ac3-4a3c-a3f0-6b0d7f70b4aa}">
