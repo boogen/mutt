@@ -44,6 +44,8 @@ public class Puddle : MonoBehaviour {
 		}
 
 		drinking = false;
+
+		Game.instance.OnDrinkFinished();
 	}
 
 	public bool CanDrink() {

@@ -12,6 +12,7 @@ public class Game : MonoBehaviour {
 		SLEEPING,
 		BARK,
 		DIG,
+		DRINK,
 		DEAD
 	}
 
@@ -56,7 +57,20 @@ public class Game : MonoBehaviour {
 	private float lastDistantBarkTime = 0f;
 	private float lastBark = 0f;
 
+
+	public GameObject notifications;
+	public GameObject notificatonPrefab;
+
+
+
+	private Button[] buttons;
+	private bool[] areas;
+
 	void Awake() {
+
+		buttons = new Button[4] {sleep, bark, dig, drink};
+		areas = new bool[4] {false, false, false, false};
+
 		instance = this;
 		camera = Camera.main;
 		lastDistantBarkTime = Time.realtimeSinceStartup;
@@ -122,9 +136,11 @@ public class Game : MonoBehaviour {
 
 
 			if (Random.value <= GlobalSettings.instance.boneChance) {
+				AddNotification("Found a bone!");
 				dog.GetComponent<Dog2>().Eat();
 			}
 			else {
+				AddNotification("Nothing found");
 				dog.GetComponent<Dog2>().Nothing();
 			}
 		}
@@ -143,14 +159,27 @@ public class Game : MonoBehaviour {
 		if (state == State.DIG) {
 			state = State.WALKING;
 			worldCanvas.gameObject.SetActive(true);
+
+
 		}
 		
 	}
 
 	void Drink() {
-		puddle.GetComponent<Puddle>().NextState();
+		if (state == State.WALKING) {
+			state = State.DRINK;
+			puddle.GetComponent<Puddle>().NextState();
 
-		GlobalSettings.instance.currentHunger = Mathf.Min(1f, GlobalSettings.instance.currentHunger + 0.2f);
+			worldCanvas.SetActive(false);
+			GlobalSettings.instance.currentHunger = Mathf.Min(1f, GlobalSettings.instance.currentHunger + 0.2f);
+		}
+	}
+
+	public void OnDrinkFinished() {
+		if (state == State.DRINK) {
+			state = State.WALKING;
+			worldCanvas.SetActive(true);
+		}
 	}
 
 	void Sleep() {
@@ -223,7 +252,6 @@ public class Game : MonoBehaviour {
 
 		if (state == State.WALKING) {
 			UpdateInput();
-			UpdateButtons();
 		}
 
 
@@ -244,6 +272,25 @@ public class Game : MonoBehaviour {
 		}
 
 		UpdateBarks();
+		UpdateButtons();
+	}
+
+
+	void UpdateButtons() {
+
+
+		bool buttonFound = false;
+		for (int i = 0; i < areas.Length; ++i) {
+			if (!buttonFound && areas[i]) {
+				if (!buttons[i].gameObject.activeSelf) {
+					buttons[i].gameObject.SetActive(true);
+				}
+				buttonFound = true;
+			}
+			else {
+				buttons[i].gameObject.SetActive(false);
+			}
+		}
 	}
 
 
@@ -251,6 +298,7 @@ public class Game : MonoBehaviour {
 		if (lastDistantBarkTime + GlobalSettings.instance.distantBarkTime < Time.realtimeSinceStartup) {
 			lastDistantBarkTime = Time.realtimeSinceStartup;
 			FMODUnity.RuntimeManager.PlayOneShot("event:/SFX/Atmo/distBurking", Vector3.zero);
+			AddNotification("I heard a dog barking");
 		}
 	}
 
@@ -362,15 +410,7 @@ public class Game : MonoBehaviour {
 			}
 		}
 	}
-
-	void UpdateButtons() {
-		if (!sleep.gameObject.activeSelf && !bark.gameObject.activeSelf && !drink.gameObject.activeSelf) {
-			dig.gameObject.SetActive(true);
-		}
-		else {
-			dig.gameObject.SetActive(false);
-		}
-	}
+		
 
 
 	void UpdateProgressBars() {
@@ -391,17 +431,41 @@ public class Game : MonoBehaviour {
 
 
 	public void OnSleepTrigger(bool value) {
-		sleep.gameObject.SetActive(value);
-
-	}
-
-
-	public void OnPuddleTrigger(bool value, GameObject puddle) {
-		drink.gameObject.SetActive(value);
-		this.puddle = puddle;
+		areas[0] = value;
 	}
 
 	public void OnBarkTrigger(bool value) {
-		bark.gameObject.SetActive(value);
+		areas[1] = value;
+	}
+
+	public void OnDigTrigger(bool value) {
+		areas[2] = value;
+	}
+
+	public void OnPuddleTrigger(bool value, GameObject puddle) {
+		areas[3] = value;
+		this.puddle = puddle;
+	}
+
+
+
+
+	void ActivateButton(Button button, bool value) {
+		drink.gameObject.SetActive(false);
+		dig.gameObject.SetActive(false);
+		sleep.gameObject.SetActive(false);
+		bark.gameObject.SetActive(false);
+
+
+		button.gameObject.SetActive(value);
+
+	}
+
+
+	void AddNotification(string text) {
+		GameObject not = Instantiate(notificatonPrefab);
+		not.GetComponent<Text>().text = text;
+
+		not.transform.SetParent(notifications.transform, false);
 	}
 }
