@@ -122,9 +122,11 @@ public class Game : MonoBehaviour {
 
 			if (Time.realtimeSinceStartup < lastDistantBarkTime + GlobalSettings.instance.timeForBarkAnswer && lastBark < lastDistantBarkTime) {
 				GlobalSettings.instance.currentHappiness = Mathf.Min(1f, GlobalSettings.instance.currentHappiness + GlobalSettings.instance.barkWithAnswerRenewPercent);
+				AddNotification("I feel happier");
 			}
 			else {
 				GlobalSettings.instance.currentHappiness = Mathf.Min(1f, GlobalSettings.instance.currentHappiness + GlobalSettings.instance.barkNoAnswerRenewPercent);
+				AddNotification("There was no one to answer");
 			}
 
 			lastBark = Time.realtimeSinceStartup;
@@ -179,6 +181,8 @@ public class Game : MonoBehaviour {
 		if (state == State.DRINK) {
 			state = State.WALKING;
 			worldCanvas.SetActive(true);
+
+			AddNotification("I feel less thirsty");
 		}
 	}
 
@@ -226,11 +230,17 @@ public class Game : MonoBehaviour {
 		GlobalSettings.instance.currentTiredness = Mathf.Min(1f, GlobalSettings.instance.currentTiredness + GlobalSettings.instance.sleepRenewPercent);
 
 		state = State.WALKING;
+
+		AddNotification("I feel less tired");
 	}
 
 	public void OnMoved(float time) {
 		var g = GlobalSettings.instance;
+		float lastValue = g.currentTiredness;
 		g.currentTiredness = Mathf.Max(0, (g.currentTiredness * g.tirednessTime - time) / g.tirednessTime);
+		if (lastValue >= 0.25f && g.currentTiredness < 0.25f) {
+			AddNotification("I am really tired");
+		}
 
 		if (tirednessProgressbar.gameObject.activeInHierarchy) {
 			tirednessProgressbar.GetComponent<Progress>().Animate();
