@@ -47,12 +47,16 @@ public class Dog2 : MonoBehaviour {
 
 	public void Sleep() {
 		Stop();
+
+		animator.SetTrigger("Sleep");
 	}
 
-	
+	public void Die() {
+		animator.SetTrigger("Sleep");
+	}
 
 	public void WakeUp() {
-		
+		animator.SetTrigger("WakeUp");
 	}
 
 

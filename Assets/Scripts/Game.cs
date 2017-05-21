@@ -106,11 +106,11 @@ public class Game : MonoBehaviour {
 
 			if (Time.realtimeSinceStartup < lastDistantBarkTime + GlobalSettings.instance.timeForBarkAnswer && lastBark < lastDistantBarkTime) {
 				GlobalSettings.instance.currentHappiness = Mathf.Min(1f, GlobalSettings.instance.currentHappiness + GlobalSettings.instance.barkWithAnswerRenewPercent);
-				AddNotification("I feel happier");
+				AddNotification("Czuję się lepiej");
 			}
 			else {
 				GlobalSettings.instance.currentHappiness = Mathf.Min(1f, GlobalSettings.instance.currentHappiness + GlobalSettings.instance.barkNoAnswerRenewPercent);
-				AddNotification("There was no one to answer");
+				AddNotification("Nikt nie odpowiedział");
 			}
 
 			lastBark = Time.realtimeSinceStartup;
@@ -158,11 +158,11 @@ public class Game : MonoBehaviour {
 
 
 			if (Random.value <= GlobalSettings.instance.boneChance) {
-				AddNotification("Found a bone!");
+				AddNotification("Znalazłem kość");
 				dog.GetComponent<Dog2>().Eat();
 			}
 			else {
-				AddNotification("Nothing found");
+				AddNotification("Nic tu nie ma");
 				dog.GetComponent<Dog2>().Nothing();
 			}
 		}
@@ -202,13 +202,15 @@ public class Game : MonoBehaviour {
 			state = State.WALKING;
 			worldCanvas.SetActive(true);
 
-			AddNotification("I feel less thirsty");
+			AddNotification("Czuję się lepiej");
 		}
 	}
 
 	void Sleep() {
-		state = State.SLEEPING;
-		StartCoroutine(SleepCo());
+		if (state == State.WALKING) {
+			state = State.SLEEPING;
+			StartCoroutine(SleepCo());
+		}
 	}
 
 	IEnumerator SleepCo() {
@@ -231,7 +233,7 @@ public class Game : MonoBehaviour {
 		yield return new WaitForSeconds(vignette.animationTime);
 
 
-		yield return new WaitForSeconds(2f);
+		yield return new WaitForSeconds(5f);
 
 		vignette.HideAnimate();
 
@@ -249,9 +251,16 @@ public class Game : MonoBehaviour {
 		dog.GetComponent<Dog2>().WakeUp();
 		GlobalSettings.instance.currentTiredness = Mathf.Min(1f, GlobalSettings.instance.currentTiredness + GlobalSettings.instance.sleepRenewPercent);
 
-		state = State.WALKING;
+	
 
-		AddNotification("I feel less tired");
+
+	}
+
+	public void OnSleepFinished() {
+		if (state == State.SLEEPING) {
+			state = State.WALKING;
+			AddNotification("Czuję się lepiej");
+		}
 	}
 
 	public void OnMoved(float time) {
@@ -259,7 +268,7 @@ public class Game : MonoBehaviour {
 		float lastValue = g.currentTiredness;
 		g.currentTiredness = Mathf.Max(0, (g.currentTiredness * g.tirednessTime - time) / g.tirednessTime);
 		if (lastValue >= 0.25f && g.currentTiredness < 0.25f) {
-			AddNotification("I am really tired");
+			AddNotification("Jestem bardzo zmęczony");
 		}
 
 		if (tirednessProgressbar.gameObject.activeInHierarchy) {
@@ -342,7 +351,7 @@ public class Game : MonoBehaviour {
 		if (lastDistantBarkTime + GlobalSettings.instance.distantBarkTime < Time.realtimeSinceStartup) {
 			lastDistantBarkTime = Time.realtimeSinceStartup;
 			FMODUnity.RuntimeManager.PlayOneShot("event:/SFX/Atmo/distBurking", Vector3.zero);
-			AddNotification("I heard a dog barking");
+			AddNotification("Słyszałem szczekanie");
 		}
 	}
 
@@ -446,7 +455,7 @@ public class Game : MonoBehaviour {
 			state = State.DEAD;
 
 			died.gameObject.SetActive(true);
-
+			dog.GetComponent<Dog2>().Die();
 			StartCoroutine(DieCo());
 		}
 	}

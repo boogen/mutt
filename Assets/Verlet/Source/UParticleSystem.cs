@@ -151,7 +151,7 @@ public class UParticleSystem : MonoBehaviour {
 		for (int i = 1; i + 1 < Particles.Count; ++i) {
 			var diff = Particles[i + 1].position - Particles[i - 1].position;
 			Particles[i].gameObject.transform.rotation = Quaternion.LookRotation(diff) * Quaternion.Euler(new Vector3(90, 0, 90));
-			if (i % 2 == 0) {
+			if (i % 2 == 1) {
 				Particles[i].gameObject.transform.rotation *= Quaternion.Euler(new Vector3(90, 0, 0));
 			}
 		}
