@@ -27,6 +27,12 @@ public class GlobalSettings : MonoBehaviour {
 	public float currentHunger = 1f;
 	public float currentTiredness = 1f;
 
+
+	public float rainStartTime = 45f;
+	public float nightTime = 120f;
+
+	public float rainEndTime = 120f;
+
 	void Awake() {
 		instance = this;
 	}
