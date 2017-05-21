@@ -110,6 +110,8 @@
     <None Include="Assets\AmplifyColor\Resources\ProcessOnly.shader" />
     <None Include="Assets\AmplifyColor\Samples\Check out the full LUT Package.txt" />
     <None Include="Assets\BezierCurves\readme.txt" />
+    <None Include="Assets\Grass\TextureNoLight.shader" />
+    <None Include="Assets\Grass\Tree2.shader" />
     <None Include="Assets\Kino\Bokeh\Shader\Bokeh.shader" />
     <None Include="Assets\Kino\Bokeh\Shader\Common.cginc" />
     <None Include="Assets\Kino\Bokeh\Shader\Composition.cginc" />
