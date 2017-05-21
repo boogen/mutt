@@ -40,7 +40,13 @@ public class AmbientSound : MonoBehaviour {
         Soundtrack.getParameter("Filter", out Filter);
         Soundtrack.start();
 	}
-	
+
+
+	public void Stop() {
+		Soundtrack.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+		Rain.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+		Birds.stop(FMOD.Studio.STOP_MODE.IMMEDIATE);
+	}
 	// Update is called once per frame
 	void Update ()
     {

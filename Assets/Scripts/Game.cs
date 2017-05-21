@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using Kino;
 using UnityStandardAssets.ImageEffects;
+using UnityEngine.SceneManagement;
 
 public class Game : MonoBehaviour {
 
@@ -32,6 +33,7 @@ public class Game : MonoBehaviour {
 	public Button bark;
 	public Button dig;
 	public Button drink;
+	public Button next;
 	public Button replay;
 	public Text died;
 
@@ -66,7 +68,8 @@ public class Game : MonoBehaviour {
 	public GameObject notifications;
 	public GameObject notificatonPrefab;
 
-
+	public GameObject endScreen;
+	public GameObject summaryScreen;
 
 	private Button[] buttons;
 	private bool[] areas;
@@ -95,8 +98,14 @@ public class Game : MonoBehaviour {
 			Drink();
 		});
 
+		next.onClick.AddListener(() => {
+			endScreen.SetActive(false);
+			summaryScreen.SetActive(true);
+		});
+
 		replay.onClick.AddListener(() => {
-			Application.LoadLevel(0);
+			camera.GetComponent<AmbientSound>().Stop();
+			SceneManager.LoadScene(0);
 		});
 
 		bark.onClick.AddListener( () => {
@@ -454,7 +463,7 @@ public class Game : MonoBehaviour {
 		if (state != State.DEAD) {
 			state = State.DEAD;
 
-			died.gameObject.SetActive(true);
+			endScreen.SetActive(true);
 			dog.GetComponent<Dog2>().Die();
 			StartCoroutine(DieCo());
 		}
