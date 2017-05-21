@@ -132,7 +132,14 @@
     </object>
     <object class="MixerBusPanner" id="{8be0a01c-01cd-4ce9-9e7f-757c33eda255}"/>
     <object class="MixerBusFader" id="{2a18b81d-2a99-4496-ad56-1e89a35c3ea6}"/>
-    <object class="SpatialiserEffect" id="{4ae773b1-394b-4a4d-9d49-f79a703462d7}"/>
+    <object class="SpatialiserEffect" id="{4ae773b1-394b-4a4d-9d49-f79a703462d7}">
+        <property name="minimumDistance">
+            <value>0</value>
+        </property>
+        <property name="maximumDistance">
+            <value>6000</value>
+        </property>
+    </object>
     <object class="ThreeEQEffect" id="{9ee5e66f-138e-45cf-8f49-83e9f02c7990}">
         <property name="highGain">
             <value>-6.5</value>
