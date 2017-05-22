@@ -35,6 +35,7 @@ public class Game : MonoBehaviour {
 	public Button drink;
 	public Button next;
 	public Button replay;
+	public Button quit;
 	public Text died;
 
 	public GameObject titleScreen;
@@ -137,6 +138,10 @@ public class Game : MonoBehaviour {
 			Destroy(camera.transform.GetChild(0).gameObject);
 			camera.cullingMask += 1 << LayerMask.NameToLayer("Dog");
 			state = State.WALKING;
+		});
+
+		quit.onClick.AddListener( () => {
+			Application.Quit();
 		});
 	}
 
